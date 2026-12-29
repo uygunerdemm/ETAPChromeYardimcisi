@@ -13,6 +13,7 @@ ETAP Chrome Helper is an open-source Chrome extension that makes it easier to se
 - [chrome-metin-secimi_1.0.0_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
 - [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/SHA256SUMS)
 - [All releases](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases)
+- 🎬 [Watch Installation Video](https://www.youtube.com/watch?v=AVm9tF8B00E)
 
 Double-click the downloaded DEB to install it using the graphical package manager. Alternatively, open a terminal in the directory containing the file and run:
 

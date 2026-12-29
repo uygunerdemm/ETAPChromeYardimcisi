@@ -13,6 +13,7 @@ ETAP Chrome Yardımcısı, Pardus ETAP kullanılan etkileşimli tahtalarda Googl
 - [chrome-metin-secimi_1.0.0_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
 - [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/SHA256SUMS)
 - [Tüm sürümler](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases)
+- 🎬 [Kurulum Videosunu İzle](https://www.youtube.com/watch?v=AVm9tF8B00E)
 
 İndirdiğiniz DEB dosyasına çift tıklayarak grafik paket yöneticisiyle kurabilirsiniz. Alternatif olarak dosyanın bulunduğu klasörde terminal açarak çalıştırın:
 
