@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Chrome Metin Seçimi kurulum bildirimi
+Exec=/usr/lib/chrome-metin-secimi/notice
+NoDisplay=true
+Terminal=false
+X-GNOME-Autostart-enabled=true

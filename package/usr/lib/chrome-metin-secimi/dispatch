@@ -1,0 +1,104 @@
+#!/usr/bin/python3
+from pathlib import Path
+import os, pwd, subprocess, time, fcntl
+
+def installed():
+    r = subprocess.run(
+        ["/usr/bin/dpkg-query", "-W", "-f=${Status}", "chrome-metin-secimi"],
+        capture_output=True, text=True
+    )
+    return r.returncode == 0 and r.stdout.strip() == "install ok installed"
+
+def wait_for_package_manager():
+    for attempt in range(600):
+        handles = []
+        busy = False
+        try:
+            for path in ["/var/lib/dpkg/lock", "/var/lib/dpkg/lock-frontend"]:
+                if not Path(path).exists():
+                    continue
+                handle = open(path, "r+")
+                handles.append(handle)
+                try:
+                    fcntl.lockf(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    busy = True
+                    break
+        finally:
+            for handle in handles:
+                handle.close()
+        if not busy:
+            return installed()
+        time.sleep(1)
+    return False
+
+if not wait_for_package_manager():
+    raise SystemExit(0)
+
+sessions = subprocess.run(
+    ["/usr/bin/loginctl", "list-sessions", "--no-legend", "--no-pager"],
+    capture_output=True, text=True
+)
+for line in sessions.stdout.splitlines():
+    fields = line.split()
+    if not fields:
+        continue
+    info = subprocess.run(
+        ["/usr/bin/loginctl", "show-session", fields[0], "--all", "--no-pager"],
+        capture_output=True, text=True
+    )
+    values = dict(item.split("=", 1) for item in info.stdout.splitlines() if "=" in item)
+    if values.get("Active") != "yes" or values.get("Remote") != "no":
+        continue
+    if values.get("Type") not in ["x11", "wayland"]:
+        continue
+    try:
+        user = pwd.getpwnam(values["Name"])
+    except (KeyError, KeyError):
+        continue
+    if user.pw_uid == 0:
+        continue
+
+    session_env = {}
+    leader = values.get("Leader", "")
+    if leader.isdigit():
+        try:
+            raw = Path("/proc") / leader / "environ"
+            session_env = dict(
+                item.decode(errors="replace").split("=", 1)
+                for item in raw.read_bytes().split(b"\0") if b"=" in item
+            )
+        except OSError:
+            pass
+
+    env = {
+        "PATH": "/usr/bin:/bin",
+        "HOME": user.pw_dir,
+        "USER": user.pw_name,
+        "LOGNAME": user.pw_name,
+        "LANG": "tr_TR.UTF-8",
+        "XDG_RUNTIME_DIR": "/run/user/" + str(user.pw_uid),
+        "DBUS_SESSION_BUS_ADDRESS": "unix:path=/run/user/" + str(user.pw_uid) + "/bus",
+        "XDG_SESSION_TYPE": values["Type"]
+    }
+    for key in ["DISPLAY", "XAUTHORITY", "WAYLAND_DISPLAY"]:
+        if session_env.get(key):
+            env[key] = session_env[key]
+    if values["Type"] == "x11":
+        env.setdefault("DISPLAY", values.get("Display") or ":0")
+        authority = Path(user.pw_dir) / ".Xauthority"
+        if authority.exists():
+            env.setdefault("XAUTHORITY", str(authority))
+
+    def demote():
+        os.initgroups(user.pw_name, user.pw_gid)
+        os.setgid(user.pw_gid)
+        os.setuid(user.pw_uid)
+
+    result = subprocess.run(
+        ["/usr/lib/chrome-metin-secimi/notice", "--delegate-reboot"],
+        env=env, preexec_fn=demote
+    )
+    if result.returncode == 20 and wait_for_package_manager():
+        subprocess.run(["/usr/bin/systemctl", "reboot"], check=True)
+    break

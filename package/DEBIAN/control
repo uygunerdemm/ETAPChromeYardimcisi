@@ -1,0 +1,11 @@
+Package: chrome-metin-secimi
+Version: 0.2.12
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: Yerel Tahta Yazilimlari
+Depends: python3, zenity, systemd
+Conflicts: chromefix
+Replaces: chromefix
+Description: Chrome icin dokunmatik metin secimi
+ Imzali yerel eklenti ve kurulum sonrasi bilgilendirme penceresi.

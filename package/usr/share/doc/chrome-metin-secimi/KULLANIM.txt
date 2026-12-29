@@ -1,0 +1,15 @@
+Chrome Metin Seçimi 0.2.5
+
+Kurulum sonrası Tamam ve Yeniden başlat düğmeli bilgi penceresi gösterilir.
+Pencere masaüstü oturumunda kullanıcı olarak çalışır.
+Paket yöneticisinin işlemi bitmeden yeniden başlatma tetiklenmez.
+Tamam veya pencereyi kapatma yeniden başlatmaz.
+Masaüstü oturumu yoksa bildirim ilk oturum açılışında bir kez gösterilir.
+Uygulamalar menüsüne kısayol eklenmez.
+
+Yerel HTML için Chrome uzantısının Dosya URL erişim izni manuel açılmalıdır.
+Normal web sayfalarında bu izin gerekmez. PDF desteği kapsam dışıdır.
+Seçim kodu korunmuştur. Yeni kurulum penceresi henüz gerçek tahtada test edilmedi.
+
+Kurulum penceresinde kullanım açıklaması:
+Metin seçimini açmak için Chrome’un sağ üst araç çubuğundaki C simgesine dokunun. Simge görünmüyorsa yapboz simgeli Uzantılar menüsünden Chrome Metin Seçimi eklentisini sabitleyin.

@@ -1,0 +1,59 @@
+#!/usr/bin/python3
+from pathlib import Path
+import os, sys, subprocess, fcntl
+
+token_file = Path("/var/lib/chrome-metin-secimi/notice-token")
+if not token_file.is_file():
+    sys.exit(0)
+token = token_file.read_text().strip()
+state = Path(os.environ.get("XDG_STATE_HOME") or str(Path.home() / ".local/state")) / "chrome-metin-secimi"
+state.mkdir(parents=True, exist_ok=True)
+lock = (state / "notice.lock").open("a")
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    sys.exit(0)
+seen = state / "notice-seen"
+if seen.exists() and seen.read_text().strip() == token:
+    sys.exit(0)
+
+text = (
+    "Chrome Metin Seçimi başarıyla kuruldu.\n\n"
+    "Metin seçimini açmak için Chrome’un sağ üst araç çubuğundaki C simgesine dokunun. Simge görünmüyorsa yapboz simgeli Uzantılar menüsünden Chrome Metin Seçimi eklentisini sabitleyin.\n\n<b>Şimdi lütfen tahtayı yeniden başlatın.</b>\n\n"
+    "Yeniden başlattıktan sonra Chrome → Uzantılar → "
+    "Chrome Metin Seçimi → Ayrıntılar bölümünden "
+    "“Dosya URL’lerine erişime izin ver” seçeneğini açın.\n\n"
+    "Bu izin, bilgisayardaki HTML dosyalarında kullanım için gereklidir. "
+    "Normal web sayfaları için gerekli değildir."
+)
+result = subprocess.run([
+    "/usr/bin/zenity", "--question",
+    "--title=Chrome Metin Seçimi",
+    "--text=" + text,
+    "--width=650",
+    "--ok-label=Yeniden başlat",
+    "--cancel-label=Tamam",
+    "--default-cancel",
+    
+], capture_output=True, text=True)
+
+if result.returncode not in [0, 1]:
+    print(result.stderr, file=sys.stderr)
+    sys.exit(0)
+if "cannot open display" in result.stderr.lower() or "cannot connect" in result.stderr.lower():
+    print(result.stderr, file=sys.stderr)
+    sys.exit(0)
+
+seen.write_text(token + "\n")
+if result.returncode != 0:
+    sys.exit(0)
+if "--delegate-reboot" in sys.argv:
+    sys.exit(20)
+
+reboot = subprocess.run(["/usr/bin/systemctl", "reboot"], capture_output=True, text=True)
+if reboot.returncode:
+    subprocess.run([
+        "/usr/bin/zenity", "--error",
+        "--title=Chrome Metin Seçimi",
+        "--text=Yeniden başlatma gerçekleştirilemedi. Tahtayı sistem menüsünden yeniden başlatın.\n\n" + reboot.stderr
+    ])

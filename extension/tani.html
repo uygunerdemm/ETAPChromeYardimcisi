@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome Metin Seçimi — Yardım</title>
+<style>
+body{font:16px/1.65 sans-serif;max-width:1000px;margin:35px auto;padding:24px;color:#182536;background:white}
+h1{font-size:26px}h2{font-size:19px;margin-top:30px}
+li{margin-bottom:14px}
+button{font:14px sans-serif;min-height:56px;margin:8px 12px 8px 0;padding:14px 22px;border:2px solid #1859a0;border-radius:8px;background:white;color:#123c69;cursor:pointer}
+#status{font-size:13px}
+</style>
+<h1>Bu sayfada metin seçimi kullanılamıyor</h1>
+<p>Kullandığın sayfaya göre aşağıdaki adımları uygula.</p>
+<h2>İnternet sayfasında seçim yapmak için</h2>
+<ol>
+<li>Metin içeren bir internet sayfası aç ve sayfanın yüklenmesini bekle.</li>
+<li>Sayfayı yenile. Chrome araç çubuğundaki <strong>C simgesine</strong> dokunarak metin seçimini aç.</li>
+</ol>
+<p>Chrome ayarları, Uzantılar, yeni sekme ve bağlantı hatası ekranlarında bu özellik kullanılamaz. Bağlantı hatası varsa internet bağlantısını kontrol et ve internet sayfasını yeniden yükle.</p>
+<h2>Bilgisayardaki HTML dosyasında seçim yapmak için</h2>
+<ol>
+<li>Aşağıdaki <strong>Uzantı ayarlarını aç</strong> düğmesine dokun.</li>
+<li><strong>Chrome Metin Seçimi → Ayrıntılar</strong> bölümünde <strong>Dosya URL’lerine erişime izin ver</strong> seçeneğini aç.</li>
+<li>HTML dosyasının bulunduğu sekmeye dön, sayfayı yenile ve <strong>C simgesine</strong> yeniden dokun.</li>
+</ol>
+<h2>PDF dosyaları</h2>
+<p>PDF dosyalarında <strong>tahtanın kendi PDF okuyucusunu kullan.</strong> Chrome Metin Seçimi, Chrome içinde açılan PDF dosyalarında çalışmaz.</p>
+<button id="settings" type="button">Uzantı ayarlarını aç</button>
+<button id="back" type="button">Sayfaya dön</button>
+<p id="status" role="status"></p>
+<script src="tani.js"></script>
+</html>

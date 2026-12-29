@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+if [ "${1:-}" = configure ]; then
+    install -d -m 0755 /var/lib/chrome-metin-secimi
+    printf "%s-%s\n" "$(date +%s)" "$$" > /var/lib/chrome-metin-secimi/notice-token
+    chmod 0644 /var/lib/chrome-metin-secimi/notice-token
+    if ! /usr/bin/systemd-run --quiet --collect --unit="chrome-metin-secimi-bildirim-$(date +%s)-$$" /usr/lib/chrome-metin-secimi/dispatch; then
+        printf "%s\n" "Kurulum bildirimi ilk masaüstü oturumunda gösterilecek."
+    fi
+    printf "%s\n" "Chrome Metin Seçimi kuruldu. Kurulum bilgisi masaüstü penceresinde gösterilecek."
+fi
+exit 0
