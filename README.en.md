@@ -2,24 +2,24 @@
 
 🇹🇷 [Türkçe](README.md) | 🇬🇧 **English**
 
-Version 0.2.12 · [GPL-3.0-only](LICENSE)
+Version 1.0.0 · [GPL-3.0-only](LICENSE)
 
 ETAP Chrome Helper is an open-source Chrome extension designed to make selecting, adjusting and copying text on web pages in Google Chrome easier on interactive whiteboards using touch input.
 
-In this release, the DEB package and the Chrome extension retain the existing name **Chrome Metin Seçimi** (Chrome Text Selection). The extension interface and in-app guidance are currently in Turkish.
+For this first public release, the DEB package version has been updated to **1.0.0**. The signed Chrome extension retains its internal version **0.2.12** and existing name **Chrome Metin Seçimi** (Chrome Text Selection); its identity, signature and functionality are unchanged. The extension interface and in-app guidance are currently in Turkish.
 
 ## 📥 Download and Installation
 
-[![Download DEB](https://img.shields.io/badge/Download%20DEB-v0.2.12-blue?style=for-the-badge&logo=debian)](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/chrome-metin-secimi_0.2.12_all.deb)
+[![Download DEB](https://img.shields.io/badge/Download%20DEB-v1.0.0-blue?style=for-the-badge&logo=debian)](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
 
-- [chrome-metin-secimi_0.2.12_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/chrome-metin-secimi_0.2.12_all.deb)
-- [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/SHA256SUMS)
+- [chrome-metin-secimi_1.0.0_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
+- [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/SHA256SUMS)
 - [All releases](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases)
 
 Double-click the downloaded DEB to install it using the graphical package manager. Alternatively, open a terminal in the directory containing the file and run:
 
 ```bash
-sudo apt install ./chrome-metin-secimi_0.2.12_all.deb
+sudo apt install ./chrome-metin-secimi_1.0.0_all.deb
 ```
 
 To verify the downloaded package, place the `SHA256SUMS` file in the same directory as the DEB and run:
@@ -102,7 +102,7 @@ The resulting package is placed in `dist/`. This process reuses the existing sig
 - Text selection behavior may vary for frames and custom website interfaces.
 - Local HTML files require the file access permission described above.
 - Browser or organization policies may restrict installing extensions outside the Chrome Web Store.
-- Package and CRX archive integrity, source files and script syntax were checked statically for publication. Installation and runtime behavior were not tested on a physical ETAP whiteboard. The original bundled `KULLANIM.txt` bears an older 0.2.5 heading; the distributed DEB has been preserved without modification.
+- Package and CRX archive integrity, source files and script syntax were checked statically for publication. Installation and runtime behavior were not tested on a physical ETAP whiteboard. The original bundled `KULLANIM.txt` bears an older 0.2.5 heading; only the DEB package version was changed for 1.0.0; the original data archive was preserved intact.
 
 ## 📄 License
 

@@ -32,9 +32,10 @@ control = dict(
     if line and not line.startswith(" ") and ": " in line
 )
 manifest = json.loads(Path("package/usr/share/google-chrome/extensions/kljolblcepfjflmaidjjmnlogddoobnm.json").read_text())
-if control["Version"] != extension_version or manifest["external_version"] != extension_version:
-    raise SystemExit("Package, CRX and browser registration versions differ.")
-print("Signed CRX contents match extension source and package version: " + extension_version)
+if manifest["external_version"] != extension_version:
+    raise SystemExit("CRX and browser registration versions differ.")
+print("Signed CRX matches extension source and browser registration: " + extension_version)
+print("Debian package version: " + control["Version"])
 PY
 
 # GitHub may not preserve executable modes for uploaded files; correct them

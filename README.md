@@ -2,24 +2,24 @@
 
 🇹🇷 **Türkçe** | 🇬🇧 [English](README.en.md)
 
-Sürüm 0.2.12 · [GPL-3.0-only](LICENSE)
+Sürüm 1.0.0 · [GPL-3.0-only](LICENSE)
 
 ETAP Chrome Yardımcısı, etkileşimli tahtalarda Google Chrome ile açılan web sayfalarındaki metinleri parmakla seçmeyi, seçim başlangıç ve bitişini düzeltmeyi ve panoya kopyalamayı kolaylaştıran açık kaynaklı bir Chrome uzantısıdır.
 
-Bu sürümde DEB paketinin ve Chrome uzantısının görünen adı **Chrome Metin Seçimi** olarak korunmaktadır.
+Bu ilk genel yayın için DEB paketinin sürümü **1.0.0** olarak güncellenmiştir. İmzalı Chrome uzantısının kendi sürümü **0.2.12** ve görünen adı **Chrome Metin Seçimi** olarak korunmaktadır; uzantının kimliği, imzası ve işlevleri değiştirilmemiştir.
 
 ## 📥 İndirme ve Kurulum
 
-[![DEB indir](https://img.shields.io/badge/DEB%20İndir-v0.2.12-blue?style=for-the-badge&logo=debian)](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/chrome-metin-secimi_0.2.12_all.deb)
+[![DEB indir](https://img.shields.io/badge/DEB%20İndir-v1.0.0-blue?style=for-the-badge&logo=debian)](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
 
-- [chrome-metin-secimi_0.2.12_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/chrome-metin-secimi_0.2.12_all.deb)
-- [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v0.2.12/SHA256SUMS)
+- [chrome-metin-secimi_1.0.0_all.deb](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/chrome-metin-secimi_1.0.0_all.deb)
+- [SHA256SUMS](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases/download/v1.0.0/SHA256SUMS)
 - [Tüm sürümler](https://github.com/uygunerdemm/ETAPChromeYardimcisi/releases)
 
 İndirdiğiniz DEB dosyasına çift tıklayarak grafik paket yöneticisiyle kurabilirsiniz. Alternatif olarak dosyanın bulunduğu klasörde terminal açarak çalıştırın:
 
 ```bash
-sudo apt install ./chrome-metin-secimi_0.2.12_all.deb
+sudo apt install ./chrome-metin-secimi_1.0.0_all.deb
 ```
 
 İndirilen paketi doğrulamak için DEB ile aynı klasöre `SHA256SUMS` dosyasını indirin ve şu komutu çalıştırın:
@@ -102,7 +102,7 @@ Oluşan paket `dist/` klasöründedir. Bu işlem mevcut imzalı CRX'i yeniden ku
 - Çerçevelere ve özel web arayüzlerine göre metin seçimi davranışı değişebilir.
 - Yerel HTML dosyalarında yukarıdaki dosya erişim izni gerekir.
 - Tarayıcı veya kuruluş politikaları Chrome Web Mağazası dışından uzantı kurulumunu kısıtlayabilir.
-- Yayın sırasında paket ve CRX arşiv bütünlüğü, kaynak dosyaları ve betiklerin sözdizimi statik olarak kontrol edilmiştir. Gerçek bir ETAP tahtasında kurulum ve çalışma testi yapılmamıştır. Paket içindeki özgün `KULLANIM.txt` eski 0.2.5 sürüm başlığını taşımaktadır; dağıtılan DEB değiştirilmemiştir.
+- Yayın sırasında paket ve CRX arşiv bütünlüğü, kaynak dosyaları ve betiklerin sözdizimi statik olarak kontrol edilmiştir. Gerçek bir ETAP tahtasında kurulum ve çalışma testi yapılmamıştır. Paket içindeki özgün `KULLANIM.txt` eski 0.2.5 sürüm başlığını taşımaktadır; 1.0.0 DEB paketinde yalnızca paket sürümü değiştirilmiştir; özgün veri arşivi aynen korunmuştur.
 
 ## 📄 Lisans
 

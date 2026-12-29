@@ -1,6 +1,6 @@
 # Değişiklikler / Changelog
 
-## [0.2.12] — İlk GitHub yayını / Initial GitHub release
+## [1.0.0] — İlk GitHub yayını / Initial GitHub release
 
 ### Türkçe
 
@@ -8,7 +8,7 @@
 - Taşınabilir panel, kullanım bilgisi ve hata tanılama sayfaları.
 - Yerel HTML dosyası erişimi için izin yönergeleri.
 - İmzalı Chrome uzantısı ve kurulum sonrası kullanıcı bildirimi içeren Debian paketi.
-- Bu ilk açık GitHub yayınında mevcut 0.2.12 paketi değiştirilmeden yayımlanmıştır; önceki dahili sürümlere göre değişiklik listesi mevcut değildir.
+- İlk genel yayın: 0.2.12 geliştirme paketinin DEB sürümü 1.0.0 olarak güncellenmiştir. İmzalı uzantı 0.2.12 olarak ve veri arşivi olduğu gibi korunmuştur; işlevsel değişiklik yapılmamıştır.
 
 ### English
 
@@ -16,4 +16,4 @@
 - Movable panel, usage guidance and troubleshooting pages.
 - Instructions for granting access to local HTML files.
 - Debian package with a signed Chrome extension and post-installation user notification.
-- This first public GitHub release preserves the existing 0.2.12 package unchanged; a change list relative to earlier internal versions is unavailable.
+- Initial public release: the 0.2.12 development package version was updated to 1.0.0. The signed extension remains at 0.2.12 and the data archive is preserved intact; there are no functional changes.
