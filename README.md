@@ -4,9 +4,7 @@
 
 Sürüm 1.0.0 · [GPL-3.0-only](LICENSE)
 
-ETAP Chrome Yardımcısı, etkileşimli tahtalarda Google Chrome ile açılan web sayfalarındaki metinleri parmakla seçmeyi, seçim başlangıç ve bitişini düzeltmeyi ve panoya kopyalamayı kolaylaştıran açık kaynaklı bir Chrome uzantısıdır.
-
-Bu ilk genel yayın için DEB paketinin sürümü **1.0.0** olarak güncellenmiştir. İmzalı Chrome uzantısının kendi sürümü **0.2.12** ve görünen adı **Chrome Metin Seçimi** olarak korunmaktadır; uzantının kimliği, imzası ve işlevleri değiştirilmemiştir.
+ETAP Chrome Yardımcısı, Pardus ETAP kullanılan etkileşimli tahtalarda Google Chrome ile açılan web sayfalarındaki metinleri parmakla seçmeyi, seçimi düzeltmeyi ve kopyalamayı kolaylaştıran açık kaynaklı bir Chrome uzantısıdır.
 
 ## 📥 İndirme ve Kurulum
 
@@ -28,9 +26,9 @@ sudo apt install ./chrome-metin-secimi_1.0.0_all.deb
 sha256sum -c SHA256SUMS
 ```
 
-Kurulumdan sonra görüntülenen bilgilendirme penceresindeki adımları izleyin ve tahtayı yeniden başlatın. **Yeniden başlat** seçeneği, paket yöneticisi işlemini tamamladıktan sonra sistemin yeniden başlatılmasını ister. **Tamam** seçeneği tek başına yeniden başlatma yapmaz. Etkin bir masaüstü oturumu yoksa bildirim ilk oturum açılışında gösterilmek üzere hazırlanır.
+Kurulum tamamlandığında bilgilendirme penceresindeki adımları izleyin ve tahtayı yeniden başlatın.
 
-Başka bir kullanıcı tarafından yönetilen cihazlarda kurulum için gerekli izinleri alınız. Paket, Google Chrome'un yerel harici uzantı kurulum dizinine imzalı uzantıyı kaydeder. Chrome sürümü, kuruluş politikaları ve tarayıcı ayarları uzantıya izin verilmesini veya kullanıcı onayını gerektirebilir.
+Yönetilen cihazlarda gerekli kurulum yetkisine sahip olmalısınız. Chrome ayarları veya kurum politikaları nedeniyle uzantı için ek onay gerekebilir ya da kurulum engellenebilir.
 
 ## ✨ Özellikler
 
@@ -49,7 +47,7 @@ Başka bir kullanıcı tarafından yönetilen cihazlarda kurulum için gerekli i
 - Paket bağımlılıkları: `python3`, `zenity`, `systemd`.
 - Grafik masaüstü oturumu ve dokunmatik ekran (etkileşimli tahta kullanımı için).
 
-Paket mimarisi `all` olsa da uyumluluk kurulu Google Chrome, dağıtım ve cihaz yapılandırmasına bağlıdır. Kurulumda yönetici yetkisi gerekir. Bu sürüm Windows veya macOS için paketlenmemiştir. Paket uygulamalar menüsüne ayrı bir kısayol eklemez.
+Kurulum için yönetici yetkisi gerekir. Uzantı Chrome içinde çalışır; uygulamalar menüsünde ayrı bir kısayol oluşturulmaz.
 
 ## 📖 Kullanım
 
@@ -78,9 +76,7 @@ Chrome'u kapatıp yeniden açarak uzantı durumunu kontrol edin. Uzantı veya ku
 
 ## 🔒 Gizlilik ve İzinler
 
-Uzantı Manifest V3 kapsamında `activeTab`, `scripting`, `clipboardWrite` ve `storage` izinlerini kullanır. Seçim, kullanıcı araç çubuğundaki uzantı simgesini etkinleştirdiğinde ilgili sekmede çalışır. Seçilen metin kullanıcı isteğiyle panoya yazılır. Uzantı, yerel depolamada sürüm ve hata tanılama bilgileri tutabilir. İncelenen kaynak kodunda uzaktaki sunucuya veri gönderme veya telemetri özelliği bulunmaz.
-
-DEB paketi sistem genelinde harici uzantı kayıt dosyası ve otomatik başlangıç bildirim girdisi ekler. Kurulum sonrası bildirim kullanıcı oturumunda çalışır; yeniden başlatma, kullanıcının ilgili seçeneği seçmesiyle istenir.
+Uzantı yalnızca kullanıcı tarafından etkinleştirilen sekmede metin seçimini sağlar ve kullanıcı istediğinde seçili metni panoya kopyalar. Tanılama bilgileri yerel olarak tutulabilir. İncelenen kaynak kodunda uzaktaki sunucuya veri gönderme veya telemetri özelliği bulunmaz.
 
 ## 🛠️ Kaynak Kod ve Paket Oluşturma
 
@@ -94,7 +90,7 @@ Debian tabanlı bir sistemde Python 3 ve `dpkg-deb` ile, bu depo klasöründe ç
 sh build.sh
 ```
 
-Oluşan paket `dist/` klasöründedir. Bu işlem mevcut imzalı CRX'i yeniden kullanır; uzantıyı yeniden imzalamaz. Kurulumda kullanılan CRX ile `extension/` içeriği uyuşmuyorsa betik durur. İmzalama özel anahtarı yayımlanmamıştır: uzantının değiştirilmiş kaynaklarını paketlemek için yeni bir imza gerekir. Farklı bir imzalama anahtarı uzantı kimliğini de değiştirir; harici uzantı kayıt dosyası buna göre güncellenmelidir. Oluşturulan DEB'in bayt düzeyinde yayımlanmış orijinal dosyayla aynı olması garanti edilmez.
+Paket `dist/` klasöründe oluşturulur. Betik mevcut imzalı uzantıyı kullanır; kaynak değişiklikleri için yeniden imzalama ve gerekirse harici uzantı kayıt dosyasını güncelleme gerekir. İmzalama özel anahtarı yayımlanmamıştır.
 
 ## ⚠️ Bilinen Sınırlamalar ve Test Durumu
 
@@ -102,7 +98,7 @@ Oluşan paket `dist/` klasöründedir. Bu işlem mevcut imzalı CRX'i yeniden ku
 - Çerçevelere ve özel web arayüzlerine göre metin seçimi davranışı değişebilir.
 - Yerel HTML dosyalarında yukarıdaki dosya erişim izni gerekir.
 - Tarayıcı veya kuruluş politikaları Chrome Web Mağazası dışından uzantı kurulumunu kısıtlayabilir.
-- Yayın sırasında paket ve CRX arşiv bütünlüğü, kaynak dosyaları ve betiklerin sözdizimi statik olarak kontrol edilmiştir. Gerçek bir ETAP tahtasında kurulum ve çalışma testi yapılmamıştır. Paket içindeki özgün `KULLANIM.txt` eski 0.2.5 sürüm başlığını taşımaktadır; 1.0.0 DEB paketinde yalnızca paket sürümü değiştirilmiştir; özgün veri arşivi aynen korunmuştur.
+- Paket bütünlüğü ve kaynak kodları kontrol edilmiştir; 1.0.0 sürümü fiziksel ETAP tahtasında yeniden test edilmemiştir.
 
 ## 📄 Lisans
 
